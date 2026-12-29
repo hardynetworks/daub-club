@@ -1,0 +1,18 @@
+{
+  "name": "daub-club",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Daub Club: a 3D bingo night with live cameras for the family game launcher",
+  "workspaces": ["packages/rules", "packages/server", "packages/launcher-mock", "packages/client"],
+  "scripts": {
+    "build": "npm run build -w @daub/rules && npm run build -w @daub/server && npm run build -w @daub/launcher-mock && npm run build -w @daub/client",
+    "test": "npm test -w @daub/rules && npm test -w @daub/client && npm test -w @daub/server",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "dev": "npm run build -w @daub/rules && concurrently -n launcher,server,client -c blue,green,magenta \"npm run dev -w @daub/launcher-mock\" \"npm run dev -w @daub/server\" \"npm run dev -w @daub/client\""
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.0",
+    "typescript": "^5.7.0"
+  },
+  "engines": { "node": ">=20" }
+}
